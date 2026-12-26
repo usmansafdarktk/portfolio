@@ -6,8 +6,8 @@ const first = jobs[0]!;
 <section class="boss" id="boss">
 	<div class="boss-words">
 		<h2>You be the boss.</h2>
-		<p class="lead">An AI agent does the running around. You make the one decision it shouldn’t.</p>
-		<div class="chips" role="group" aria-label="Pick a business">
+		<p class="lead">This is how the agents I build behave. They do the running around, and you make the one decision they shouldn’t.</p>
+		<div class="chips" role="group" aria-label="Pick a team or a business">
 			{jobs.map((job, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-job={i}>{job.name}</button>)}
 		</div>
 	</div>
@@ -22,6 +22,6 @@ const first = jobs[0]!;
 				<div>{first.choices.map((c) => <button type="button">{c.say}</button>)}</div>
 			</div>
 		</div>
-		<p class="after"><span data-after>Made-up customers. The way of working is real.</span><a class="link" href="#ask" data-want>I want this one</a></p>
+		<p class="after"><span data-after>Made-up examples. The way of working is real.</span><a class="link" href="#ask" data-want>I want this one</a></p>
 	</div>
 </section>

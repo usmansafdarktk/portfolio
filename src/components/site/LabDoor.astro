@@ -1,0 +1,12 @@
+---
+import { lab } from "@/data/site";
+import { path } from "@/utils/path";
+---
+
+<section class="door">
+	<h2>After work, I test strange things.</h2>
+	<ul>
+		{lab.map(({ to, title, text }) => <li><a href={path(to)}><h3>{title}</h3><p>{text}</p></a></li>)}
+	</ul>
+	<p class="row"><a class="button" href={path("/lab/")}>Open the lab</a><a class="link" href="https://www.instagram.com/usmangoesfirst" rel="noreferrer">I also film it</a></p>
+</section>

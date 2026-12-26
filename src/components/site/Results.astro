@@ -1,0 +1,15 @@
+---
+import { results } from "@/data/site";
+---
+
+<section class="results" id="done">
+	<h2>What came out of it.</h2>
+	<dl>
+		{results.map(({ big, text, from, url }) => (
+			<div>
+				<dt>{big}</dt>
+				<dd><p class="lead">{text}</p><p class="small">{url ? <a href={url} rel="noreferrer">{from}</a> : from}</p></dd>
+			</div>
+		))}
+	</dl>
+</section>

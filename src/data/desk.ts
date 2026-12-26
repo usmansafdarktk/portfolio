@@ -6,10 +6,37 @@ export interface Job {
 	message: string;
 	steps: string[];
 	ask: string;
+	from?: string;
 	choices: { say: string; reply: string; after: string }[];
 }
 
 export const jobs: Job[] = [
+	{
+		name: "Procurement",
+		want: "a procurement team",
+		who: "Contracts team",
+		from: "Your procurement agent",
+		message: "Nine bids are in for the pump contract. Which ones can we trust?",
+		steps: ["Read all nine bids", "Checked each one against the 42 rules in the tender", "Found it: the cheapest bid has no warranty page"],
+		ask: "The cheapest bid breaks one rule. Drop it, or ask them for the page?",
+		choices: [
+			{ say: "Ask for it", reply: "I’ve asked the bidder for the warranty page and quoted the rule. The other eight are scored and ready for you.", after: "Question logged for the audit." },
+			{ say: "Drop it", reply: "Dropped, with the reason and the rule written down. Here are the other eight, ranked. The award is yours to sign.", after: "Reason logged for the audit." },
+		],
+	},
+	{
+		name: "HR",
+		want: "an HR team",
+		who: "Payroll",
+		from: "Your HR agent",
+		message: "Invoice from the staffing agency came in. Can we pay it?",
+		steps: ["Read the invoice and 212 timesheets", "210 of them match", "Two people were on leave and got billed anyway"],
+		ask: "Pay the part that’s right, or hold the whole invoice?",
+		choices: [
+			{ say: "Pay the right part", reply: "210 lines are ready to pay. The agency has a note about the other two, with the leave dates.", after: "Two lines on hold." },
+			{ say: "Hold it all", reply: "On hold. The agency knows which two lines are wrong, and I’ll tell you when they send a new invoice.", after: "Nothing paid yet." },
+		],
+	},
 	{
 		name: "Online store",
 		want: "an online store",

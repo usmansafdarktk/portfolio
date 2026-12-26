@@ -3,14 +3,14 @@ import { services } from "@/data/site";
 ---
 
 <section class="hire" id="hire">
-	<h2>Three ways to use me</h2>
+	<h2>Three ways to work with me</h2>
 	{services.map(({ verb, want, text, proof }) => (
 		<article>
 			<h3>{verb}</h3>
 			<div>
 				<p class="lead">{text}</p>
 				<dl>{proof.map(([where, what]) => <div><dt>{where}</dt><dd>{what}</dd></div>)}</dl>
-				<a class="button dark" href="#ask" data-fill={want}>{verb} for me</a>
+				<a class="button dark" href="#ask" data-fill={want}>Talk about this</a>
 			</div>
 		</article>
 	))}

@@ -1,20 +1,27 @@
 ---
-import { EMAIL, links, sections } from "@/data/site";
+import { EMAIL, VELOQ, links, sections } from "@/data/site";
 import font from "@/assets/figtree.woff2?url";
 import { path } from "@/utils/path";
+import Foot from "@/components/site/Foot.astro";
 import "@/styles/site.css";
 
-const title = "Usman Safder. Usman goes first.";
-const description = "I try AI first, break it, and build the part that works into your business. AI engineer and consultant in Islamabad, Pakistan.";
-const url = new URL(path("/"), Astro.site).href;
+interface Props {
+	title: string;
+	description: string;
+	to?: string;
+}
+const { title, description, to = "/" } = Astro.props;
+const url = new URL(path(to), Astro.site).href;
+const home = to === "/";
 const image = new URL(path("social-card.png"), Astro.site).href;
 const person = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	name: "Muhammad Usman Safder",
-	alternateName: ["Usman Safder", "Usman goes first"],
+	alternateName: ["Usman Safder", "Usman Safdar", "Usman goes first"],
 	jobTitle: "AI engineer and consultant",
-	url,
+	worksFor: { "@type": "Organization", name: "Veloq", url: VELOQ },
+	url: new URL(path("/"), Astro.site).href,
 	image,
 	email: EMAIL,
 	address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
@@ -36,7 +43,7 @@ const person = {
 		<link rel="apple-touch-icon" href={path("icons/apple-touch-icon.png")} />
 		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="Usman goes first." />
+		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={url} />
 		<meta property="og:image" content={image} />
@@ -44,18 +51,16 @@ const person = {
 		<script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
 	</head>
 	<body data-base={path("/")}>
-		<a class="skip" href="#boss">Skip to the page</a>
+		<a class="skip" href="#main">Skip to the page</a>
 		<header class="bar" data-bar>
-			<a class="name" href="#top">Usman Safder</a>
+			<a class="name" href={path("/")}>Usman Safder</a>
 			<button class="menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
 			<nav id="menu" aria-label="Sections">
-				{sections.map(({ id, name }) => <a href={`#${id}`}>{name}</a>)}
-				<a class="button dark" href="#ask">Talk to me</a>
+				{sections.map(({ to: place, name }) => <a href={home && place.startsWith("/#") ? place.slice(1) : path(place)} aria-current={place === to ? "page" : undefined}>{name}</a>)}
+				<a class="button dark" href={home ? "#ask" : path("/#ask")}>Talk to me</a>
 			</nav>
 		</header>
-		<main><slot /></main>
-		<script>
-			import "@/scripts/site";
-		</script>
+		<main id="main"><slot /></main>
+		<Foot />
 	</body>
 </html>

@@ -23,7 +23,7 @@ async function play(job: (typeof jobs)[number]) {
 	chat.replaceChildren();
 	steps.replaceChildren();
 	ask.hidden = true;
-	after.textContent = "Made-up customers. The way of working is real.";
+	after.textContent = "Made-up examples. The way of working is real.";
 	message(job.message, "in", job.who);
 	await wait(900);
 	for (const step of job.steps) {
@@ -44,7 +44,7 @@ async function play(job: (typeof jobs)[number]) {
 			await wait(800);
 			if (old()) return;
 			typing.remove();
-			message(choice.reply, "out", "Your business");
+			message(choice.reply, "out", job.from ?? "Your business");
 			after.textContent = `${choice.after} You tapped once.`;
 		};
 		options.append(b);
@@ -57,5 +57,5 @@ for (const b of buttons) b.addEventListener("click", () => {
 	choose(buttons, b);
 	play(jobs[Number(b.dataset.job)]!);
 });
-$("[data-want]", desk).addEventListener("click", () => fill({ business: now.want, pain: "answering messages like that one", want: "build it" }));
+$("[data-want]", desk).addEventListener("click", () => fill({ business: now.want, pain: "work like that one", want: "build an AI agent" }));
 whenSeen(desk, () => play(now), "0px 0px -25%");

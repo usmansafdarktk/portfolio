@@ -1,0 +1,13 @@
+---
+import { VELOQ, quotes } from "@/data/site";
+---
+
+<section class="quotes" aria-label="What clients say about Veloq">
+	{quotes.map(({ text, name, role }) => (
+		<figure>
+			<blockquote>“{text}”</blockquote>
+			<figcaption><b>{name}</b> {role}</figcaption>
+		</figure>
+	))}
+	<p class="small">Clients about Veloq, from <a href={VELOQ} rel="noreferrer">veloq.tech</a>.</p>
+</section>

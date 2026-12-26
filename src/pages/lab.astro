@@ -1,0 +1,19 @@
+---
+import Client from "@/components/site/Client.astro";
+import Price from "@/components/site/Price.astro";
+import Weigh from "@/components/site/Weigh.astro";
+import Site from "@/layouts/Site.astro";
+---
+
+<Site title="The lab. Usman Safder" description="Experiments with AI by Usman Safder: a price test, the worst client in the world, and a game where empty words turn into rocks." to="/lab/">
+	<section class="lab-top" id="top">
+		<h1>Things I tried so you don’t have to.</h1>
+		<p class="lead">No client asked for these. I wanted to know what happens. I film them too, on <a href="https://www.instagram.com/usmangoesfirst" rel="noreferrer">Instagram</a>.</p>
+	</section>
+	<Price />
+	<Client />
+	<Weigh />
+	<script>
+		import "@/scripts/lab";
+	</script>
+</Site>

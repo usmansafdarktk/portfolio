@@ -1,11 +1,10 @@
 ---
-import { EMAIL, answers, links } from "@/data/site";
+import { EMAIL, answers } from "@/data/site";
 import { path } from "@/utils/path";
-import Person from "./Person.astro";
 ---
 
 <section class="easy" id="easy">
-	<img src={path("site/ai-usman.webp")} width="1100" height="1100" alt="A drawing of Usman in orange and black" loading="lazy" />
+	<img src={path("site/avatar.webp")} width="1638" height="1966" alt="Cartoon Usman, smiling" loading="lazy" />
 	<div>
 		<h2>Ask AI Usman the easy ones.</h2>
 		<div class="thread" data-thread aria-live="polite"><p class="msg out">I’m the drawing. I’ve got six answers and no imagination. Go on.</p></div>
@@ -18,10 +17,10 @@ import Person from "./Person.astro";
 	<form data-letter data-email={EMAIL}>
 		<p class="letter">
 			Hi Usman, I’m <input name="name" aria-label="Your name" placeholder="your name" autocomplete="name" size="10" />
-			and I run <span><input name="business" aria-label="Your business" placeholder="a clinic, a shop, a bank" size="20" />.</span>
-			The job that eats my day is <span><input name="pain" aria-label="The job that eats your day" placeholder="answering the same message" size="24" />.</span>
+			and I run <span><input name="business" aria-label="Your business" placeholder="a contracts team, a clinic" size="20" />.</span>
+			The job that eats my day is <span><input name="pain" aria-label="The job that eats your day" placeholder="reading the same documents" size="24" />.</span>
 			I’d like you to <span><select name="want" aria-label="What you want">
-				<option>build it</option><option>try to break it</option><option>explain where to start</option><option>train my sales team with fake terrible clients</option><option>talk to my team</option><option>make a video with me</option>
+				<option>build an AI agent</option><option>test the AI we already have</option><option>tell us where to start with AI</option><option>train my sales team with fake terrible clients</option><option>talk to my team</option><option>make a video with me</option>
 			</select>.</span>
 		</p>
 		<p class="row">
@@ -30,17 +29,8 @@ import Person from "./Person.astro";
 		</p>
 		<p class="small" data-sent aria-live="polite">The button opens your own email app with this letter inside. Nothing is saved here.</p>
 	</form>
-</section>
-
-<footer class="end">
-	<p class="turn">I went first.<br /><span class="tag">Your turn.</span></p>
-	<nav aria-label="Find me">
-		{links.map(({ name, url }) => <a href={url} rel="me noreferrer">{name}</a>)}
-		<a href={`mailto:${EMAIL}`}>Email</a>
-	</nav>
-	<div class="last" aria-hidden="true" data-queue>
-		{(["cap", "curls", "short"] as const).map((k, i) => <Person kind={k} tone={i} />)}
-		<a class="you" href="#ask" tabindex="-1"><b>You</b><Person kind="bald" tone={2} /></a>
-		{(["scarf", "beard", "bun"] as const).map((k, i) => <Person kind={k} tone={1 - (i % 2)} />)}
+	<div class="crowd">
+		<b aria-hidden="true">You</b>
+		<img src={path("site/crowd.webp")} width="2200" height="633" alt="A doctor, an engineer, a baker, a banker, a rider, a shop owner, a lawyer, a student and a shopkeeper look up. There is one free place between them." loading="lazy" />
 	</div>
-</footer>
+</section>

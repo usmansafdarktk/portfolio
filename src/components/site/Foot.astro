@@ -1,0 +1,12 @@
+---
+import { EMAIL, links } from "@/data/site";
+import { path } from "@/utils/path";
+---
+
+<footer class="end">
+	<p class="mail"><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+	<nav aria-label="Find me">
+		{links.map(({ name, url }) => <a href={url} rel="me noreferrer">{name}</a>)}
+	</nav>
+	<p class="small">Usman Safder, Islamabad, Pakistan. <a href={path("/lab/")}>The lab</a> <a href={path("/cv/")}>CV</a> <a href={path("/posts/")}>Blog</a></p>
+</footer>

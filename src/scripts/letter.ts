@@ -25,6 +25,9 @@ export function fill(values: Record<string, string>) {
 }
 for (const a of all("[data-fill]")) a.addEventListener("click", () => fill({ want: a.dataset.fill! }));
 
+const want = new URLSearchParams(location.search).get("want");
+if (want && [...(field("want") as HTMLSelectElement).options].some((o) => o.value === want)) fill({ want });
+
 const text = () => {
 	const say = (name: string, empty: string) => field(name).value.trim() || empty;
 	return `Hi Usman, I'm ${say("name", "...")} and I run ${say("business", "...")}. The job that eats my day is ${say("pain", "...")}. I'd like you to ${field("want").value}.`;

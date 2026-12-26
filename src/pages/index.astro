@@ -1,29 +1,31 @@
 ---
 import Ask from "@/components/site/Ask.astro";
 import Boss from "@/components/site/Boss.astro";
-import Client from "@/components/site/Client.astro";
 import Hero from "@/components/site/Hero.astro";
 import Hire from "@/components/site/Hire.astro";
+import LabDoor from "@/components/site/LabDoor.astro";
 import Papers from "@/components/site/Papers.astro";
 import Places from "@/components/site/Places.astro";
-import Price from "@/components/site/Price.astro";
+import Quotes from "@/components/site/Quotes.astro";
+import Results from "@/components/site/Results.astro";
 import Story from "@/components/site/Story.astro";
-import Weigh from "@/components/site/Weigh.astro";
+import Wheel from "@/components/site/Wheel.astro";
 import Site from "@/layouts/Site.astro";
 ---
 
-<Site>
+<Site title="Usman Safder, AI engineer and consultant" description="I build AI agents for procurement, HR, legal and everyday business work. Co-founder and AI lead of Veloq. Based in Islamabad, working worldwide.">
 	<Hero />
 	<Places />
+	<Results />
+	<Wheel />
 	<Boss />
-	<div id="tests">
-		<h2 class="tests-title">Things I tried so you don’t have to</h2>
-		<Price />
-		<Weigh />
-		<Client />
-	</div>
+	<Quotes />
 	<Hire />
-	<Papers />
 	<Story />
+	<Papers />
+	<LabDoor />
 	<Ask />
+	<script>
+		import "@/scripts/home";
+	</script>
 </Site>

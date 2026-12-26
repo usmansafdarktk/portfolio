@@ -1,31 +1,22 @@
 ---
+import { UPWORK, VELOQ } from "@/data/site";
 import { path } from "@/utils/path";
-import Person from "./Person.astro";
-const queue = [
-	["curls", 0], ["scarf", 1], ["short", 2], ["bald", 0], ["bun", 1], ["cap", 0], ["beard", 2], ["scarf", 0], ["short", 1],
-] as const;
 ---
 
-<section class="hero" id="top">
-	<div class="hero-words">
-		<h1><span>Usman</span> <span>goes</span> <span class="tag" data-tag>first.</span></h1>
-		<p class="lead" data-lead>Everyone is waiting to see if AI works. I try it first, break it, and build the part that works into your business.</p>
-		<p class="row">
-			<a class="button dark" href="#boss" data-main>Try it yourself</a>
-			<a class="link" href="#ask">Talk to me</a>
-		</p>
+<section class="hero" id="top" data-hero>
+	<div class="stage">
+		<div class="side photo">
+			<h1 class="words"><span>Usman</span> <span>Safder</span></h1>
+			<img src={path("site/photo.webp")} width="1638" height="1966" alt="Usman Safder, smiling, in a dark striped jacket and a blue shirt" fetchpriority="high" />
+			<p class="lead">AI engineer and consultant. I build the agents that do procurement, HR and legal work inside large companies.</p>
+			<p class="go"><a class="button dark" href="#work">See the work</a><a class="link" href="#ask">Talk to me</a></p>
+		</div>
+		<div class="side toon">
+			<p class="words"><span>Built</span> <span>Veloq</span></p>
+			<img src={path("site/avatar.webp")} width="1638" height="1966" alt="The same picture as a cartoon" />
+			<p class="lead">Co-founder and AI lead. We took an AI company from zero to $150K a year in its first year.</p>
+			<p class="go"><a class="button" href={VELOQ} rel="noreferrer">Visit Veloq</a><a class="link" href={UPWORK} rel="noreferrer">Find us on Upwork</a></p>
+		</div>
+		<div class="line" aria-hidden="true"></div>
 	</div>
-
-	<div class="queue" data-queue aria-hidden="true">
-		{queue.map(([kind, tone], i) => (
-			<button type="button" tabindex="-1" class="waiting" style={`--i:${i}`}><Person kind={kind} tone={tone} /></button>
-		))}
-	</div>
-
-	<figure class="me" data-me>
-		<img src={path("site/usman.webp")} width="1100" height="1100" alt="Usman Safder, smiling, in a dark jacket" fetchpriority="high" />
-		<img class="drawn" src={path("site/ai-usman.webp")} width="1100" height="1100" alt="" />
-	</figure>
-	<p class="says" data-says aria-hidden="true" hidden></p>
-	<button class="swap" type="button" data-swap aria-pressed="false">Meet AI Usman</button>
 </section>

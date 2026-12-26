@@ -1,0 +1,30 @@
+---
+import { work } from "@/data/site";
+import { path } from "@/utils/path";
+const ring = "Building agents · Breaking agents · Advising people · ".repeat(2);
+---
+
+<section class="wheel" id="work" data-wheel style={`--n:${work.length}`}>
+	<div class="stage">
+		<div class="told">
+			<h2>Nine jobs.<br />One laptop.</h2>
+			<div class="now" data-now>
+				{work.map(({ who, what, text }, i) => (
+					<article class:list={{ on: i === 0 }}><h3>{what}</h3><p class="who">{who}</p><p class="lead">{text}</p></article>
+				))}
+			</div>
+		</div>
+		<div class="hub">
+			<svg class="ring" viewBox="-100 -100 200 200" aria-hidden="true">
+				<path id="ring" d="M-92 0a92 92 0 1 1 184 0a92 92 0 1 1-184 0" fill="none" />
+				<text><textPath href="#ring" textLength="574">{ring}</textPath></text>
+			</svg>
+			<ul data-cards>
+				{work.map(({ picture, what }, i) => (
+					<li style={`--i:${i}`}><button type="button" aria-label={what} data-card={i}><img src={path(`site/work/${picture}.webp`)} width="560" height="560" alt="" loading="lazy" /><b>{what}</b></button></li>
+				))}
+			</ul>
+			<img class="seated" src={path("site/seated.webp")} width="793" height="1000" alt="Cartoon Usman sitting on the floor with a laptop" loading="lazy" />
+		</div>
+	</div>
+</section>
