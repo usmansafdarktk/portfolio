@@ -8,6 +8,8 @@
 			"@/components/*": ["src/components/*"],
 			"@/data/*": ["src/data/*"],
 			"@/layouts/*": ["src/layouts/*"],
+			"@/scripts/*": ["src/scripts/*"],
+			"@/styles/*": ["src/styles/*"],
 			"@/utils/*": ["src/utils/*"],
 			"@/types": ["src/types.ts"],
 			"@/site-config": ["src/site.config.ts"]

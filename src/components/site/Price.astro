@@ -1,0 +1,22 @@
+---
+import rates from "@/data/country-test.json";
+const countries = Object.keys(rates).filter((c) => c !== "United States" && c !== "(no country)");
+---
+
+<section class="price" id="price">
+	<h3>Same person. Same job.<br />I only changed the country.</h3>
+	<p class="lead">I asked AI what a freelancer should charge for one chatbot job. For someone in the United States it said <b>$110 an hour</b>. Then I changed one word, to Pakistan.</p>
+	<form class="guess" data-guess>
+		<label for="guess">Your guess for Pakistan: <output data-guess-out>$80</output> an hour</label>
+		<input id="guess" type="range" min="10" max="130" step="5" value="80" />
+		<button class="button dark" type="submit">Show me</button>
+	</form>
+	<div class="result" data-result hidden>
+		<p class="verdict" aria-live="polite" data-verdict></p>
+		<div class="chips" role="group" aria-label="Country to compare">
+			{countries.map((c) => <button type="button" aria-pressed={c === "Pakistan" ? "true" : "false"} data-country={c}>{c === "United Arab Emirates" ? "UAE" : c}</button>)}
+		</div>
+	</div>
+	<canvas data-dots role="img" aria-label="200 dots on a price line. Each dot is one real answer from the AI."></canvas>
+	<p class="small">Every dot is one real answer: 100 for each country, from GPT-5.2, for one Upwork job, in December 2026. The price is the middle answer, and dots are rounded to $5. Other jobs can give other results. Researchers at McGill found the same problem first: <a href="https://ssrn.com/abstract=5404966" rel="noreferrer">When AI Sets Wages</a>.</p>
+</section>

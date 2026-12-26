@@ -65,9 +65,9 @@ export default defineConfig({
 					type: "image/png",
 				},
 			],
-			start_url: "/",
-			background_color: "#1d1f21",
-			theme_color: "#2bbc8a",
+			start_url: "/portfolio/",
+			background_color: "#fc8019",
+			theme_color: "#fc8019",
 			display: "standalone",
 			config: {
 				insertFaviconLinks: false,

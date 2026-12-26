@@ -1,0 +1,27 @@
+---
+import { jobs } from "@/data/desk";
+const first = jobs[0]!;
+---
+
+<section class="boss" id="boss">
+	<div class="boss-words">
+		<h2>You be the boss.</h2>
+		<p class="lead">An AI agent does the running around. You make the one decision it shouldn’t.</p>
+		<div class="chips" role="group" aria-label="Pick a business">
+			{jobs.map((job, i) => <button type="button" aria-pressed={i === 0 ? "true" : "false"} data-job={i}>{job.name}</button>)}
+		</div>
+	</div>
+	<div class="desk" data-desk>
+		<div class="chat" data-chat aria-live="polite">
+			<p class="msg in"><b>{first.who}</b>{first.message}</p>
+		</div>
+		<div class="agent">
+			<ol data-steps>{first.steps.map((s) => <li class="done">{s}</li>)}</ol>
+			<div class="ask" data-ask>
+				<p>{first.ask}</p>
+				<div>{first.choices.map((c) => <button type="button">{c.say}</button>)}</div>
+			</div>
+		</div>
+		<p class="after"><span data-after>Made-up customers. The way of working is real.</span><a class="link" href="#ask" data-want>I want this one</a></p>
+	</div>
+</section>

@@ -1,0 +1,24 @@
+---
+const examples = [
+	"We empower businesses with innovative solutions that drive sustainable growth",
+	"I fix washing machines in Lahore. If it breaks again within a year, I come back for free.",
+	"Our passionate team delivers exceptional service to help you achieve your goals",
+	"We drive to your office in Karachi at 6 am, wash the car, and leave before your first meeting.",
+];
+---
+
+<section class="weigh" id="weigh">
+	<div class="weigh-words">
+		<h3>Your words have weight.</h3>
+		<p class="lead">Write the sentence on top of your website. If anyone could say it, it’s a rock. If only you could say it, it floats.</p>
+		<form data-weigh>
+			<label for="sentence" class="hide">Your sentence</label>
+			<textarea id="sentence" rows="3" maxlength="220" placeholder="We help businesses…"></textarea>
+			<p class="row"><button class="button" type="submit">Drop it</button><button class="link" type="button" data-example>Show me a good one</button></p>
+		</form>
+		<p class="small">It comes from a game I built, where you talk out loud and your words fall on you. It’s an opinion, and it runs in your browser. Nothing you type is sent anywhere.</p>
+	</div>
+	<div class="pit" data-pit data-examples={JSON.stringify(examples)}>
+		<p class="scale" data-scale aria-live="polite"></p>
+	</div>
+</section>

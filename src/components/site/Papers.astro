@@ -1,0 +1,20 @@
+---
+import { papers } from "@/data/site";
+---
+
+<section class="papers" id="papers">
+	<h2>I also write the serious version.</h2>
+	<p class="lead">Six papers. Here’s what each one asks, in normal words.</p>
+	<ul>
+		{papers.map(({ question, answer, title, venue, first, url }) => (
+			<li>
+				<a href={url} rel="noreferrer">
+					<h3>{question}</h3>
+					<p>{answer}</p>
+					<p class="real"><cite>{title}</cite><span>{venue}{first && <b>First author</b>}</span></p>
+				</a>
+			</li>
+		))}
+	</ul>
+	<p class="small">Written with teams at MBZUAI, the GeniSys lab and others. Every author is named on the paper.</p>
+</section>

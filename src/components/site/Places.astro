@@ -1,0 +1,12 @@
+---
+import { places } from "@/data/site";
+import { path } from "@/utils/path";
+---
+
+<section class="places" aria-label="Companies I work or worked with">
+	<ul>
+		{places.map(({ name, logo, role, height }) => (
+			<li><img src={path(`site/logos/${logo}`)} alt={name} style={`height:${height}px`} loading="lazy" /><span>{role}</span></li>
+		))}
+	</ul>
+</section>

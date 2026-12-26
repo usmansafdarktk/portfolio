@@ -1,0 +1,46 @@
+---
+import { EMAIL, answers, links } from "@/data/site";
+import { path } from "@/utils/path";
+import Person from "./Person.astro";
+---
+
+<section class="easy" id="easy">
+	<img src={path("site/ai-usman.webp")} width="1100" height="1100" alt="A drawing of Usman in orange and black" loading="lazy" />
+	<div>
+		<h2>Ask AI Usman the easy ones.</h2>
+		<div class="thread" data-thread aria-live="polite"><p class="msg out">I’m the drawing. I’ve got six answers and no imagination. Go on.</p></div>
+		<div class="chips" data-questions>{answers.map(([q, a]) => <button type="button" data-answer={a}>{q}</button>)}</div>
+	</div>
+</section>
+
+<section class="ask-me" id="ask">
+	<h2>Ask the human the hard one.</h2>
+	<form data-letter data-email={EMAIL}>
+		<p class="letter">
+			Hi Usman, I’m <input name="name" aria-label="Your name" placeholder="your name" autocomplete="name" size="10" />
+			and I run <span><input name="business" aria-label="Your business" placeholder="a clinic, a shop, a bank" size="20" />.</span>
+			The job that eats my day is <span><input name="pain" aria-label="The job that eats your day" placeholder="answering the same message" size="24" />.</span>
+			I’d like you to <span><select name="want" aria-label="What you want">
+				<option>build it</option><option>try to break it</option><option>explain where to start</option><option>train my sales team with fake terrible clients</option><option>talk to my team</option><option>make a video with me</option>
+			</select>.</span>
+		</p>
+		<p class="row">
+			<button class="button dark" type="submit">Send it by email</button>
+			<button class="link" type="button" data-copy>Copy it and open Instagram</button>
+		</p>
+		<p class="small" data-sent aria-live="polite">The button opens your own email app with this letter inside. Nothing is saved here.</p>
+	</form>
+</section>
+
+<footer class="end">
+	<p class="turn">I went first.<br /><span class="tag">Your turn.</span></p>
+	<nav aria-label="Find me">
+		{links.map(({ name, url }) => <a href={url} rel="me noreferrer">{name}</a>)}
+		<a href={`mailto:${EMAIL}`}>Email</a>
+	</nav>
+	<div class="last" aria-hidden="true" data-queue>
+		{(["cap", "curls", "short"] as const).map((k, i) => <Person kind={k} tone={i} />)}
+		<a class="you" href="#ask" tabindex="-1"><b>You</b><Person kind="bald" tone={2} /></a>
+		{(["scarf", "beard", "bun"] as const).map((k, i) => <Person kind={k} tone={1 - (i % 2)} />)}
+	</div>
+</footer>

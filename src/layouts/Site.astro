@@ -1,0 +1,61 @@
+---
+import { EMAIL, links, sections } from "@/data/site";
+import font from "@/assets/figtree.woff2?url";
+import { path } from "@/utils/path";
+import "@/styles/site.css";
+
+const title = "Usman Safder. Usman goes first.";
+const description = "I try AI first, break it, and build the part that works into your business. AI engineer and consultant in Islamabad, Pakistan.";
+const url = new URL(path("/"), Astro.site).href;
+const image = new URL(path("social-card.png"), Astro.site).href;
+const person = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	name: "Muhammad Usman Safder",
+	alternateName: ["Usman Safder", "Usman goes first"],
+	jobTitle: "AI engineer and consultant",
+	url,
+	image,
+	email: EMAIL,
+	address: { "@type": "PostalAddress", addressLocality: "Islamabad", addressCountry: "PK" },
+	alumniOf: "Namal University",
+	sameAs: links.map((l) => l.url),
+};
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="theme-color" content="#fc8019" />
+		<link rel="canonical" href={url} />
+		<link rel="icon" href={path("icon.svg")} type="image/svg+xml" />
+		<link rel="apple-touch-icon" href={path("icons/apple-touch-icon.png")} />
+		<link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Usman goes first." />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={url} />
+		<meta property="og:image" content={image} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
+	</head>
+	<body data-base={path("/")}>
+		<a class="skip" href="#boss">Skip to the page</a>
+		<header class="bar" data-bar>
+			<a class="name" href="#top">Usman Safder</a>
+			<button class="menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
+			<nav id="menu" aria-label="Sections">
+				{sections.map(({ id, name }) => <a href={`#${id}`}>{name}</a>)}
+				<a class="button dark" href="#ask">Talk to me</a>
+			</nav>
+		</header>
+		<main><slot /></main>
+		<script>
+			import "@/scripts/site";
+		</script>
+	</body>
+</html>

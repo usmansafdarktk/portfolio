@@ -10,7 +10,7 @@ const { articleDate, description, ogImage, title } = Astro.props;
 const titleSeparator = "•";
 const siteTitle = `${title} ${titleSeparator} ${siteConfig.title}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url).href;
+const socialImageURL = new URL(ogImage ? `/portfolio${ogImage.replace(/^\/portfolio/, "")}` : "/portfolio/social-card.png", Astro.url).href;
 ---
 
 <meta charset="utf-8" />
@@ -23,10 +23,10 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 	import.meta.env.PROD && (
 		<>
 			{/* Favicon & Apple Icon */}
-			<link rel="icon" href="/favicon-32x32.png" type="image/png" />
-			<link href="/icons/apple-touch-icon.png" rel="apple-touch-icon" />
+			<link rel="icon" href="/portfolio/favicon-32x32.png" type="image/png" />
+			<link href="/portfolio/icons/apple-touch-icon.png" rel="apple-touch-icon" />
 			{/* Manifest */}
-			<link href="/manifest.webmanifest" rel="manifest" />
+			<link href="/portfolio/manifest.webmanifest" rel="manifest" />
 		</>
 	)
 }
@@ -69,10 +69,10 @@ const socialImageURL = new URL(ogImage ? ogImage : "/social-card.png", Astro.url
 <meta content={socialImageURL} property="twitter:image" />
 
 {/* Sitemap */}
-<link href="/sitemap-index.xml" rel="sitemap" />
+<link href="/portfolio/sitemap-index.xml" rel="sitemap" />
 
 {/* RSS auto-discovery */}
-<link href="/rss.xml" rel="alternate" title={siteConfig.title} type="application/rss+xml" />
+<link href="/portfolio/rss.xml" rel="alternate" title={siteConfig.title} type="application/rss+xml" />
 
 {/* Webmentions */}
 {
