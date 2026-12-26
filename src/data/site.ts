@@ -147,8 +147,8 @@ export const story = [
 	["2021", "Computer science at Namal University in Mianwali, Pakistan."],
 	["2022", "First AI job before finishing the degree, at AutoScale Agents."],
 	["2024", "A research lab. Second place at the AI Nexus hackathon at LUMS."],
-	["2025", "Graduated. Cloud engineer at Xgrid. Two papers in Scientific Reports. Co-founded Veloq."],
-	["2026", "Agents for Diyar United and KOC. Work with LibrAI, a bank, and clients in Australia and the US. And I started filming it."],
+	["2025", "Graduated. Cloud engineer at Xgrid. First agents for Diyar United in Kuwait. Two papers in Scientific Reports. Co-founded Veloq."],
+	["2026", "Procurement and contracts for KOC. AI safety at LibrAI, a bank, and clients from Australia to the US. And I started filming it."],
 ];
 
 export const answers = [
